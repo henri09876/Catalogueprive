@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue (accès restreint)</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#0b0c10;color:#e6e6e6}
+.hidden{display:none}.container{width:min(1100px,92%);margin:0 auto}.header{background:#111319;border-bottom:1px solid #1f2230;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;gap:12px;align-items:center}.logo{font-size:28px}
+.brand-text h1{margin:0;font-size:22px}.brand-text p{margin:4px 0 0;color:#b7bfd6;font-size:14px}.head-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-block;background:#4b82ff;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #3e6fe0;cursor:pointer}
+.btn:hover{background:#3e6fe0}.btn.ghost{background:#15182a;border-color:#2b2f47;color:#cdd3e2}.cart-btn{display:flex;align-items:center;gap:6px}
+.controls{display:grid;grid-template-columns:1fr 200px 220px;gap:12px;padding:22px 0}.controls .control{display:flex;flex-direction:column;gap:6px}
+.controls label{font-size:12px;color:#9aa3b2}.controls input,.controls select{background:#121422;border:1px solid #22263a;color:#e6e6e6;border-radius:10px;padding:10px 12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));padding:8px 0 36px}.card{background:#121422;border:1px solid #22263a;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:2px 0 0;font-size:16px}.sku{font-size:12px;color:#9aa3b2}.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:#0f1222;border:1px solid #2b2f47;border-radius:999px;padding:4px 8px;font-size:12px;color:#cdd3e2}.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.price{background:#0f1222;border:1px dashed #2b2f47;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}.price span{font-size:12px;color:#9aa3b2}.price strong{font-size:14px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{background:#1a1f35;border:1px solid #2b2f47;border-radius:8px;color:#e6e6e6;padding:6px 10px;cursor:pointer}
+.actions{display:flex;gap:8px;margin-top:10px}.act{flex:1;background:#1a1f35;border:1px solid #2b2f47;border-radius:10px;color:#e6e6e6;padding:8px 10px;text-align:center;text-decoration:none;font-weight:600;cursor:pointer}
+.act:hover{background:#20264a}.policy{border-top:1px solid #1f2230;padding:22px 0;color:#9aa3b2;font-size:13px}.footer{border-top:1px solid #1f2230;padding:18px 0;color:#9aa3b2;font-size:13px}
+.cart-drawer{position:fixed;right:-420px;top:0;width:400px;height:100vh;background:#121422;border-left:1px solid #22263a;transition:.25s right ease;z-index:20;display:flex;flex-direction:column}
+.cart-drawer.open{right:0}.cart-head{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid #22263a}
+.icon-btn{background:#1a1f35;border:1px solid #2b2f47;border-radius:8px;color:#e6e6e6;padding:6px 10px;cursor:pointer}.cart-items{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.cart-item{display:grid;grid-template-columns:1fr 76px 82px;gap:8px;background:#0f1222;border:1px solid #2b2f47;border-radius:12px;padding:10px}.cart-item h4{margin:0 0 6px 0;font-size:14px}
+.cart-item .sku{font-size:12px;color:#9aa3b2}.cart-item .qty-row{display:flex;align-items:center;gap:6px}.cart-item .qty-row button{padding:4px 8px}.cart-item .subtotal{text-align:right}
+.cart-summary{border-top:1px solid #22263a;padding:12px 14px;color:#cdd3e2}.cart-summary .line{display:flex;justify-content:space-between;margin:6px 0}
+.cart-actions{padding:12px 14px;display:flex;gap:8px;align-items:center}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s opacity ease;z-index:15}
+.overlay.show{opacity:1;pointer-events:auto}.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:#121422;border:1px solid #22263a;border-radius:16px;padding:24px;max-width:520px;text-align:center}
+@media (max-width:720px){.controls{grid-template-columns:1fr}.cart-drawer{width:100%;right:-100%}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <h1>Accès restreint</h1>
+    <p>Ce catalogue est privé. Ouvrez le lien depuis le <strong>canal Telegram</strong> ou demandez un <strong>lien d’accès</strong>.</p>
+    <p id="gate-status"></p>
+  </div>
+</div>
+<div id="app" class="hidden">
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🛍️</div>
+        <div class="brand-text">
+          <h1>Catalogue</h1>
+          <p>Accès privé — Navigation par catégories — Commande via Telegram</p>
+        </div>
+      </div>
+      <nav class="head-actions" aria-label="Navigation principale">
+        <a id="bot-link" class="btn ghost" href="#" target="_blank" rel="noopener noreferrer">Parler au bot</a>
+        <button class="btn cart-btn" id="open-cart" aria-haspopup="dialog" aria-controls="cart">🛒 <span id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section class="controls">
+      <div class="control">
+        <label for="search">Recherche</label>
+        <input id="search" type="text" placeholder="Rechercher un produit ou un SKU…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="control">
+        <label for="category">Catégorie</label>
+        <select id="category" aria-label="Catégorie"></select>
+      </div>
+      <div class="control">
+        <label for="subcategory">Sous-catégorie</label>
+        <select id="subcategory" aria-label="Sous-catégorie"></select>
+      </div>
+    </section>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <section class="policy" id="policy"></section>
+  </main>
+  <aside class="cart-drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Votre panier</h2>
+      <button id="close-cart" class="icon-btn" aria-label="Fermer le panier">✖</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div id="cart-summary" class="cart-summary"></div>
+    <div class="cart-actions">
+      <button id="clear-cart" class="btn ghost">Vider</button>
+      <a id="checkout-telegram" class="btn" rel="noopener noreferrer">Commander via Telegram</a>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> — Accès privé — Pas de collecte de données — <a href="#" id="bot-footer" target="_blank" rel="noopener noreferrer">Bot Telegram</a></p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const BOT_USERNAME = "@monicagentbot";
+const ACCESS_TOKEN = "skXVgFA5nhY3ZFFWBtERFHZh0uBHrTtDAm1Y3A0qHlKiAgtIlgkfsP5aIl4rLIRu";
+const SHIPPING = { flat: 8.90, free_over: 150.0 };
+function tgLink(path=""){ return BOT_USERNAME ? `https://t.me/${BOT_USERNAME.replace('@','')}${path}` : "#"; }
+const state = { data:null, cart:{} };
+function loadState(){ try{ const s = localStorage.getItem("cart_state"); if(s) state.cart = JSON.parse(s)||{}; }catch(e){} }
+function saveState(){ try{ localStorage.setItem("cart_state", JSON.stringify(state.cart)); }catch(e){} }
+function qs(x){ return document.querySelector(x); }
+function el(tag, cls, txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt) e.textContent=txt; return e; }
+function btn(txt){ const b=document.createElement("button"); b.type="button"; b.textContent=txt; return b; }
+function a(txt, href){ const x=document.createElement("a"); x.textContent=txt; x.href=href||"#"; x.target="_blank"; x.rel="noopener noreferrer"; return x; }
+function setLinks(){ const bot = qs("#bot-link"); if(bot) bot.href = tgLink(); const botFooter = qs("#bot-footer"); if(botFooter) botFooter.href = tgLink(); }
+function tierPrice(p, qty){ const t = p.prices || {}; if(qty>=20) return t["20_plus"]; if(qty>=10) return t["10_plus"]; if(qty>=5)  return t["5_plus"]; return t["1_4"]; }
+function renderProducts(list){
+  const grid = qs("#grid"); grid.innerHTML = "";
+  if(!list.length){ grid.textContent = "Aucun produit."; return; }
+  list.forEach(p=>{
+    const card = el("div","card");
+    card.appendChild(el("h3","", p.name));
+    card.appendChild(el("div","sku","SKU "+p.sku));
+    const badges = el("div","badges");
+    [p.category, p.subcategory, p.quality].filter(Boolean).forEach(b=>{
+      const s=el("div","badge", b); badges.appendChild(s);
+    });
+    card.appendChild(badges);
+    const prices = el("div","prices");
+    const mk = (label,val)=>{ const d=el("div","price"); d.append(el("span","",label), el("strong","", (val||0).toFixed(2)+" €")); return d; };
+    prices.append(mk("1–4 pcs", p.prices["1_4"]), mk("5+ pcs", p.prices["5_plus"]), mk("10+ pcs", p.prices["10_plus"]), mk("20+ pcs", p.prices["20_plus"]));
+    card.appendChild(prices);
+    const qty = el("div","qty"); const minus=btn("−"); const val=el("span","", "1"); const plus=btn("+");
+    minus.onclick=()=>{ let q=parseInt(val.textContent)||1; q=Math.max(1,q-1); val.textContent=String(q); };
+    plus.onclick=()=>{ let q=parseInt(val.textContent)||1; q=q+1; val.textContent=String(q); };
+    qty.append(minus,val,plus); card.appendChild(qty);
+    const actions = el("div","actions");
+    const add = el("button","act","Ajouter au panier");
+    add.onclick=()=>{
+      const q = parseInt(val.textContent)||1;
+      if(!state.cart[p.sku]) state.cart[p.sku]={ sku:p.sku, name:p.name, qty:0 };
+      state.cart[p.sku].qty += q; saveState(); updateCartCount(); openCart();
+    };
+    const quote = a("Devis gros (50+)", tgLink(`?start=devis_${encodeURIComponent(p.sku)}`)); quote.className="act";
+    actions.append(add, quote); card.appendChild(actions);
+    grid.appendChild(card);
+  });
+}
+function filterProducts(){
+  const q = (qs("#search").value||"").toLowerCase().trim();
+  const cat = qs("#category").value || null;
+  const sub = qs("#subcategory").value || null;
+  return state.data.products.filter(p=>{
+    if(cat && p.category!==cat) return false;
+    if(sub && p.subcategory!==sub) return false;
+    if(q && !(p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+function renderCart(){
+  const items = qs("#cart-items"); items.innerHTML="";
+  const list = Object.values(state.cart);
+  if(!list.length){ items.textContent = "Panier vide."; qs("#cart-summary").innerHTML=""; return; }
+  let subtotal = 0;
+  list.forEach(it=>{
+    const p = state.data.products.find(x=>x.sku===it.sku);
+    const unit = tierPrice(p, it.qty);
+    const row = el("div","cart-item");
+    const left = el("div","");
+    const title = el("h4","", p.name);
+    const sk = el("div","sku","SKU "+p.sku);
+    const qty = el("div","qty-row");
+    const m=btn("−"), v=el("span","", String(it.qty)), pl=btn("+");
+    m.onclick=()=>{ it.qty=Math.max(1,it.qty-1); saveState(); renderCart(); updateCartCount(); };
+    pl.onclick=()=>{ it.qty=it.qty+1; saveState(); renderCart(); updateCartCount(); };
+    qty.append(m,v,pl);
+    left.append(title, sk, qty);
+    const unitDiv = el("div","unit", unit.toFixed(2) + " €");
+    const subDiv = el("div","subtotal", (unit*it.qty).toFixed(2) + " €");
+    row.append(left, unitDiv, subDiv);
+    items.appendChild(row);
+    subtotal += unit*it.qty;
+  });
+  const shippingFlat = 8.90; const freeOver = 150.0;
+  let shipping = subtotal >= freeOver ? 0 : shippingFlat;
+  const total = subtotal + shipping;
+  qs("#cart-summary").innerHTML =
+    '<div class="line"><span>Sous-total</span><strong>'+subtotal.toFixed(2)+' €</strong></div>' +
+    '<div class="line"><span>Frais de port</span><strong>'+ (shipping? shipping.toFixed(2)+' €' : 'Offerts') +'</strong></div>' +
+    '<div class="line"><span>Total</span><strong>'+total.toFixed(2)+' €</strong></div>';
+  const text = encodeURIComponent(buildOrderText(list, subtotal, shipping, total));
+  qs("#checkout-telegram").setAttribute("href", 'https://t.me/share/url?url=&text='+text);
+}
+function buildOrderText(list, subtotal, shipping, total){
+  const lines = [];
+  lines.push("🧾 Commande");
+  list.forEach(it=>{
+    const p = state.data.products.find(x=>x.sku===it.sku);
+    const unit = tierPrice(p, it.qty);
+    lines.push("• "+p.name+" (SKU "+p.sku+") × "+it.qty+" — "+unit.toFixed(2)+" €");
+  });
+  lines.push("Sous-total: "+subtotal.toFixed(2)+" €");
+  lines.push("Port: "+(shipping? shipping.toFixed(2)+' €' : 'offert'));
+  lines.push("Total: "+total.toFixed(2)+" €");
+  lines.push("");
+  lines.push("Envoyez cette commande au bot pour finaliser 👉 "+BOT_USERNAME);
+  return lines.join("\n");
+}
+function openCart(){ qs("#cart").classList.add("open"); qs("#overlay").classList.add("show"); renderCart(); }
+function closeCart(){ qs("#cart").classList.remove("open"); qs("#overlay").classList.remove("show"); }
+function updateCartCount(){
+  const n = Object.values(state.cart).reduce((s,it)=>s+it.qty,0);
+  qs("#cart-count").textContent = String(n);
+}
+function checkGate(){
+  const url = new URL(window.location.href);
+  const key = url.searchParams.get("key") || "";
+  const ok = (key && key === ACCESS_TOKEN);
+  const gate = qs("#gate"); const app = qs("#app"); const status = qs("#gate-status");
+  if(ok){
+    gate.classList.add("hidden"); app.classList.remove("hidden");
+  }else{
+    status.textContent = "Lien invalide ou expiré. Demandez un nouveau lien privé sur le canal Telegram.";
+  }
+}
+async function init(){
+  checkGate();
+  loadState(); updateCartCount(); setLinks();
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  document.getElementById("open-cart").addEventListener("click", openCart);
+  document.getElementById("close-cart").addEventListener("click", closeCart);
+  document.getElementById("overlay").addEventListener("click", closeCart);
+  document.getElementById("clear-cart").addEventListener("click", ()=>{ state.cart={}; saveState(); renderCart(); updateCartCount(); });
+
+  const data = JSON.parse(document.getElementById("catalog").textContent);
+  state.data = data;
+
+  const cats = state.data.categories.map(c=>({id:c.id,label:`${c.emoji||""} ${c.label}`}));
+  const catSel = document.getElementById("category");
+  const subSel = document.getElementById("subcategory");
+  const opt0c = new Option("Toutes catégories",""); catSel.appendChild(opt0c);
+  cats.forEach(it=>catSel.appendChild(new Option(it.label, it.id)));
+  const opt0s = new Option("Toutes sous-catégories",""); subSel.appendChild(opt0s);
+  catSel.addEventListener("change",()=>{
+    subSel.innerHTML = ""; subSel.appendChild(new Option("Toutes sous-catégories",""));
+    const c = state.data.categories.find(x=>x.id===catSel.value);
+    (c?.sub||[]).forEach(s=>subSel.appendChild(new Option(s.label, s.id)));
+    renderProducts(filterProducts());
+  });
+  subSel.addEventListener("change",()=>renderProducts(filterProducts()));
+  document.getElementById("search").addEventListener("input",()=>renderProducts(filterProducts()));
+
+  renderProducts(filterProducts());
+
+  const policy = state.data.policy?.returns || "";
+  const shipping = state.data.shipping;
+  document.getElementById("policy").textContent =
+    `Politique & expédition — ${policy}  |  Frais de port : ${shipping?.flat ?? "-"} €  — Offerts à partir de ${shipping?.free_over ?? "-"} €.`;
+}
+init();
+</script>
+
+<!-- Catalogue embarqué -->
+<script id="catalog" type="application/json">{
+  "categories":[
+    {"id":"vetements","label":"Vêtements","emoji":"👕","sub":[
+      {"id":"tshirt","label":"T-shirts"},
+      {"id":"hoodie","label":"Pulls & Hoodies"},
+      {"id":"vestes","label":"Vestes légères"},
+      {"id":"doudounes","label":"Doudounes"}
+    ]},
+    {"id":"sacs","label":"Sacs","emoji":"👜","sub":[{"id":"sacs","label":"Tous sacs"}]},
+    {"id":"accessoires","label":"Accessoires","emoji":"🧢","sub":[{"id":"accessoires","label":"Bonnets / Ceintures / etc."}]}
+  ],
+  "products":[
+    {"sku":"BAS-TEE-20","name":"T-shirt basic (unis)","category":"vetements","subcategory":"tshirt",
+     "quality":"Standard","prices":{"1_4":14.2,"5_plus":13.78,"10_plus":13.57,"20_plus":13.36},"notes":"WL; REACH; 48–72h"},
+    {"sku":"JKT-LITE-8","name":"Veste légère","category":"vetements","subcategory":"vestes",
+     "quality":"Standard","prices":{"1_4":42.0,"5_plus":40.8,"10_plus":40.2,"20_plus":39.6},"notes":"WL; REACH; 48–72h"}
+  ],
+  "shipping":{"flat": 8.90, "free_over": 150.0},
+  "policy":{"returns":"Aucun retour. Avoir/remplacement uniquement en cas d’erreur de préparation avérée."}
+}</script>
+</body>
+</html>
